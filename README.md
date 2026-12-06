@@ -1,59 +1,141 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Pocketa — Personal Finance Management & Analytics
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+**Small habits. Big goals.**
 
-## About Laravel
+Pocketa is a web-based personal finance management application designed to help students and young professionals track income, manage expenses, set monthly budgets, and understand their financial habits through interactive analytics.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Live Demo
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+[Explore Pocketa](https://pocketa.ethiodeploy.app)
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Key Features
 
-## Learning Laravel
+- **Dashboard:** Financial overview, balance tracking, cash flow visualization, and spending insights.
+- **Transactions:** Record, edit, delete, search, and filter income and expenses.
+- **Categories:** Create and manage personalized transaction categories.
+- **Budgets:** Set monthly spending limits and monitor budget utilization.
+- **Reports:** Analyze financial performance, export CSV files, and print financial reports.
+- **Account Management:** User authentication and personal account settings.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+## Application Screenshots
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### Landing Page
 
-## Laravel Sponsors
+![Landing Page](docs/screenshots/landing-page.png)
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+### Dashboard
 
-### Premium Partners
+![Dashboard](docs/screenshots/dashboard.png)
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+### Transactions
 
-## Contributing
+![Transactions](docs/screenshots/transactions.png)
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### Categories
 
-## Code of Conduct
+![Categories](docs/screenshots/categories.png)
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### Budgets
 
-## Security Vulnerabilities
+![Budgets](docs/screenshots/budgets.png)
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### Reports
 
-## License
+![Reports](docs/screenshots/reports.png)
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+### Authentication
+
+| Login | Register |
+| --- | --- |
+| ![Login](docs/screenshots/login.png) | ![Register](docs/screenshots/register.png) |
+
+### Account Settings
+
+![Account Settings](docs/screenshots/account-settings.png)
+
+## Tech Stack
+
+| Technology | Purpose |
+| --- | --- |
+| Laravel 12 & PHP 8.4 | Backend development |
+| MySQL | Database management |
+| Blade & Tailwind CSS | User interface |
+| Alpine.js | Frontend interactivity |
+| Chart.js | Data visualization |
+| Laravel Breeze | Authentication |
+| Vite | Frontend asset management |
+| Git & GitHub | Version control |
+| EthioDeploy | Production deployment |
+
+## Database Design
+
+The relational database consists of four core entities: Users, Categories, Transactions, and Budgets. Financial records are scoped to their respective users.
+
+## Local Installation
+
+Prerequisites: PHP 8.4 (with PDO MySQL), Composer, Node.js, npm, and MySQL.
+
+```bash
+git clone https://github.com/nailayst/pocketa.git
+cd pocketa
+composer install
+npm install
+```
+
+Copy `.env.example` to `.env` and generate the application key:
+
+```bash
+cp .env.example .env
+php artisan key:generate
+```
+
+On Windows PowerShell, use `Copy-Item .env.example .env` instead of `cp` if needed.
+
+Create a MySQL database named `pocketa` and configure the following environment variables with your local credentials:
+
+```dotenv
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=pocketa
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+Run migrations and start the application:
+
+```bash
+php artisan migrate
+php artisan serve
+```
+
+In a separate terminal:
+
+```bash
+npm run dev
+```
+
+Open `http://localhost:8000` in your browser.
+
+## Testing
+
+```bash
+php artisan test
+```
+
+## Project Documentation
+
+- [Project Overview](docs/01-project-overview.md)
+- [Requirement Analysis](docs/02-requirement-analysis.md)
+- [System Design](docs/03-system-design.md)
+- [UI/UX Design](docs/04-ui-ux-design.md)
+
+## Project Status
+
+Version 1.0 — Deployed.
+
+An individual full-stack portfolio project covering requirement analysis, system design, database modeling, application development, testing, and production deployment.
+
+## Author
+
+**Naila Yustiara** — [GitHub](https://github.com/nailayst)
